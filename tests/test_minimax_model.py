@@ -91,9 +91,9 @@ class MiniMaxModelTest(unittest.TestCase):
                     for key in ("reasoning_effort", "reasoning_split", "service_tier"):
                         self.assertNotIn(key, payload)
 
-    def test_saved_and_custom_models_and_old_budget_are_preserved(self):
+    def test_supported_and_custom_models_and_old_budget_are_preserved(self):
         for script in ("task_executor.py", "self_explorer.py", "document_generation.py"):
-            for name, thinking in (("MiniMax-M3", "disabled"), ("MiniMax-M2.7", "enabled"), ("custom-model", None)):
+            for name, thinking in (("MiniMax-M3", "adaptive"), ("custom-model", None)):
                 with self.subTest(script=script, model=name):
                     configs = load_config(ROOT / "config.yaml")
                     configs.pop("MINIMAX_MAX_TOKENS")
@@ -130,10 +130,6 @@ class MiniMaxModelTest(unittest.TestCase):
                         {"type": "text", "text": "screen prompt"},
                         {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(image_bytes).decode()}},
                     ])
-
-    def test_rejects_images_for_saved_text_only_model_before_transport(self):
-        self.assertEqual(self.make_model("MiniMax-M2.7").get_model_response("prompt", ["screen.jpg"]), (False, "MiniMax-M2.7 accepts text input only."))
-        self.assertEqual(self.requests, [])
 
     def test_non_minimax_selection_and_payload_are_preserved(self):
         for script in ("task_executor.py", "self_explorer.py", "document_generation.py"):
@@ -180,11 +176,6 @@ class MiniMaxModelTest(unittest.TestCase):
     def test_regional_cost_is_not_assumed_to_be_global_usd(self):
         self.make_model(base="https://api.minimaxi.com/v1").get_model_response("prompt", [])
         self.printer.assert_called_with("Request cost estimate is unavailable.", "yellow")
-
-    def test_saved_legacy_pricing_is_preserved(self):
-        usage = {"prompt_tokens": 1_000_000, "completion_tokens": 1_000_000}
-        self.assertEqual(self.make_model("MiniMax-M2.7")._calculate_cost(usage), 1.5)
-
 
 if __name__ == "__main__":
     unittest.main()

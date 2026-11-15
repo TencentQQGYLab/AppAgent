@@ -107,12 +107,6 @@ class MiniMaxModel(BaseModel):
             "output": 0.60,
             "cache_read": 0.015,
             "cache_write": None
-        },
-        "MiniMax-M2.7": {
-            "input": 0.3,
-            "output": 1.2,
-            "cache_read": 0.06,
-            "cache_write": 0.375
         }
     }
 
@@ -160,9 +154,6 @@ class MiniMaxModel(BaseModel):
         ) / 1_000_000
 
     def get_model_response(self, prompt: str, images: List[str]) -> (bool, str):
-        if self.model == "MiniMax-M2.7" and images:
-            return False, "MiniMax-M2.7 accepts text input only."
-
         content = [
             {
                 "type": "text",
@@ -193,13 +184,9 @@ class MiniMaxModel(BaseModel):
             "max_tokens": self.max_tokens
         }
         # Flash always thinks; omitted reasoning_effort uses the API default max.
-        # Preserve the request behavior of explicitly selected older models.
-        if self.model == "MiniMax-M3.1-Flash":
+        # M3 also defaults to adaptive thinking on the OpenAI-compatible API.
+        if self.model in {"MiniMax-M3.1-Flash", "MiniMax-M3"}:
             payload["thinking"] = {"type": "adaptive"}
-        elif self.model == "MiniMax-M2.7":
-            payload["thinking"] = {"type": "enabled"}
-        elif self.model == "MiniMax-M3":
-            payload["thinking"] = {"type": "disabled"}
         response = requests.post(self.base_url, headers=headers, json=payload).json()
         if "error" not in response:
             usage = response["usage"]

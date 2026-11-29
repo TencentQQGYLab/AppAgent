@@ -198,3 +198,7 @@ Please refer to  [evaluation benchmark](https://github.com/mnotgod96/AppAgent/bl
 
 ## License
 The [MIT license](./assets/license.txt).
+
+## Contributing
+
+Contributions are welcome! Please see [CONTRIBUTING.md](./CONTRIBUTING.md) for details on how to submit issues, improvements, and pull requests.

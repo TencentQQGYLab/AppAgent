@@ -198,3 +198,9 @@ Please refer to  [evaluation benchmark](https://github.com/mnotgod96/AppAgent/bl
 
 ## License
 The [MIT license](./assets/license.txt).
+
+
+## FAQ
+
+Q: Where can I find help?
+A: Check the [Issues](https://github.com/mnotgod96/AppAgent/issues) and [Discussions](https://github.com/mnotgod96/AppAgent/discussions) pages.

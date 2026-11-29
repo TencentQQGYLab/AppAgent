@@ -198,3 +198,8 @@ Please refer to  [evaluation benchmark](https://github.com/mnotgod96/AppAgent/bl
 
 ## License
 The [MIT license](./assets/license.txt).
+
+
+## Showcase
+
+See the documentation for more information and examples.
